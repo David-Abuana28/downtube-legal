@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOWNTUBE — Politique de confidentialité</title>
+<meta name="description" content="Politique de confidentialité de l'application de bureau DOWNTUBE : données locales, comptes Google OAuth, communications réseau.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner">
+  <span class="logo" aria-hidden="true">▶</span><span class="brand">DOWNTUBE</span>
+  <nav><a href="index.html">Accueil</a><a href="privacy.html" class="active">Confidentialité</a><a href="terms.html">Conditions d'utilisation</a></nav>
+</div></header>
+<main>
+<h1>Politique de confidentialité</h1>
+<p class="meta">Application DOWNTUBE — dernière mise à jour : 30 décembre 2026 (version 1.0)</p>
+
+<div class="notice">
+<p><strong>L'essentiel :</strong> DOWNTUBE est une application de bureau. Vos paramètres, votre historique et vos
+téléchargements restent sur votre ordinateur. L'éditeur de DOWNTUBE ne collecte pas vos données personnelles,
+n'utilise pas d'outils d'analyse publicitaire et ne vend aucune donnée.</p>
+</div>
+
+<h2>1. Qui est responsable ?</h2>
+<p>Cette politique décrit le traitement des données effectué <strong>par l'application DOWNTUBE elle-même</strong>,
+installée sur votre appareil Windows. La plupart des données sont traitées localement, sous votre contrôle.
+Pour toute question relative à la vie privée, contactez l'éditeur via la page du projet :</p>
+<p><a href="https://github.com/David-Abuana28/downtube-legal">Dépôt GitHub du projet DOWNTUBE</a> (section « Issues »).</p>
+
+<h2>2. Données stockées localement sur votre appareil</h2>
+<p>DOWNTUBE conserve uniquement ce qui est nécessaire à son fonctionnement, dans votre profil utilisateur
+(<code>%LOCALAPPDATA%\Downtube</code> et le dossier de téléchargement que vous choisissez) :</p>
+<ul>
+  <li><strong>Paramètres :</strong> langue, thème, dossier de destination, qualité/format par défaut, préférences d'organisation.</li>
+  <li><strong>Historique et bibliothèque :</strong> titres, source (URL), qualité, format, résultat et chemin des fichiers que vous téléchargez, ainsi que les métadonnées techniques produites par FFprobe (durée, résolution, codec, taille).</li>
+  <li><strong>Progression de l'assistant de première configuration</strong> et historique local de vos recherches dans l'application.</li>
+  <li><strong>Journaux locaux</strong> d'erreurs et de diagnostic, sans secrets.</li>
+  <li><strong>Fichiers téléchargés :</strong> ils sont écrits uniquement dans le dossier que vous avez sélectionné.</li>
+</ul>
+<p>Ces données ne sont pas transmises à l'éditeur. L'installateur préserve vos données lors des mises à jour et de la désinstallation, afin de ne jamais effacer vos fichiers par surprise : vous pouvez les supprimer à tout moment en effaçant le dossier <code>%LOCALAPPDATA%\Downtube</code>.</p>
+
+<h2>3. Connexion à un compte Google / YouTube (optionnel)</h2>
+<p>La connexion à YouTube est facultative et repose exclusivement sur le flux officiel <strong>Google OAuth 2.0</strong> :</p>
+<ul>
+  <li>DOWNTUBE ne demande et ne stocke jamais votre mot de passe Google.</li>
+  <li>Les autorisations demandées sont limitées à la lecture : informations du compte, de la chaîne et des playlists (<code>youtube.readonly</code>, profil et e-mail).</li>
+  <li>Les jetons d'accès et de renouvellement sont <strong>chiffrés</strong> (Fernet) avant stockage dans la base locale ; la clé de chiffrement est conservée dans un fichier séparé, hors de la base.</li>
+  <li>Les identifiants du client OAuth, si vous les configurez, restent dans un fichier local de votre profil (<code>google_oauth.json</code>) et ne sont jamais intégrés au code source ni à l'installeur.</li>
+  <li>Vous pouvez vous déconnecter à tout moment depuis DOWNTUBE : l'accès est alors révoqué auprès de Google et les jetons sont supprimés localement.</li>
+</ul>
+<p>Lorsque vous vous authentifiez, Google traite vos données selon sa propre politique de confidentialité. L'API YouTube Data API v3, utilisée pour la recherche et les informations publiques, ne sert pas à télécharger les fichiers vidéo de tiers.</p>
+
+<h2>4. Communications réseau</h2>
+<p>Pour fonctionner, DOWNTUBE contacte, à votre demande :</p>
+<ul>
+  <li>les plateformes et serveurs des contenus que vous analysez ou téléchargez (métadonnées et fichiers) ;</li>
+  <li>l'API YouTube Data API v3 et les services d'authentification Google, si vous les utilisez ;</li>
+  <li>uniquement en HTTPS pour ces communications externes.</li>
+</ul>
+<p>Ces services voient les informations techniques habituelles d'une connexion (adresse IP, horodatage, contenu de la requête). Le moteur local de DOWNTUBE n'écoute que sur <code>127.0.0.1</code> (votre machine) et exige un jeton local aléatoire, protégé par DPAPI sous Windows.</p>
+
+<h2>5. Cookies et mesure d'audience</h2>
+<p>L'application de bureau DOWNTUBE ne dépose pas de cookies de suivi et n'intègre ni publicité ni outil de mesure d'audience. Les pages légales que vous lisez actuellement sont hébergées par GitHub Pages : GitHub peut traiter des données techniques de connexion (adresse IP, journaux) conformément à sa propre politique de confidentialité.</p>
+
+<h2>6. Durée de conservation</h2>
+<p>Les données locales sont conservées jusqu'à ce que vous les supprimiez (actions de l'interface, nettoyage de l'historique/bibliothèque, ou suppression du dossier de données). Les jetons OAuth sont conservés jusqu'à expiration, déconnexion ou révocation. Les données traitées par Google ou par les plateformes tierces le sont selon leurs durées propres.</p>
+
+<h2>7. Vos droits</h2>
+<p>Les données étant principalement locales et sous votre contrôle, vous pouvez y accéder, les modifier ou les effacer directement dans l'application ou en supprimant le dossier de données. Pour toute demande concernant des données éventuellement traitées par l'éditeur (par exemple vos échanges via le dépôt GitHub), contactez l'éditeur via la page du projet ; il sera répondu conformément au règlement applicable, notamment le RGPD lorsque celui-ci s'applique.</p>
+
+<h2>8. Sécurité</h2>
+<ul>
+  <li>Moteur local limité à la boucle locale (<code>127.0.0.1</code>) avec authentification par jeton aléatoire chiffré au repos via DPAPI.</li>
+  <li>Jetons OAuth chiffrés, jamais en clair dans la base de données.</li>
+  <li>Validation des URL et des chemins de fichiers ; appels FFmpeg/FFprobe avec arguments contrôlés (pas d'exécution de commandes construites à partir de données non fiables).</li>
+  <li>Aucun mot de passe ni cookie de navigateur n'est demandé ou utilisé.</li>
+</ul>
+
+<h2>9. Mineurs</h2>
+<p>DOWNTUBE n'est pas destiné aux enfants de moins de 15 ans sans autorisation parentale. L'application ne collecte pas sciemment de données personnelles d'enfants.</p>
+
+<h2>10. Modifications de cette politique</h2>
+<p>Nous pouvons mettre à jour cette politique, notamment en cas d'évolution des fonctionnalités. La version en vigueur est celle publiée sur cette page, avec sa date de mise à jour. En cas de changement substantiel, un avis pourra être affiché dans l'application.</p>
+</main>
+<footer><div class="footer-inner">DOWNTUBE — <a href="privacy.html">Confidentialité</a> · <a href="terms.html">Conditions d'utilisation</a> · Dernière mise à jour : 30 décembre 2026</div></footer>
+</body>
+</html>
